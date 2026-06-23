@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: worker
+
+
+
+scheduler:
+  enabled: true
+  initial-delay-seconds: 10
+  fixed-delay-seconds: 5

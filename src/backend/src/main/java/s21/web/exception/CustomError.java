@@ -1,0 +1,17 @@
+package s21.web.exception;
+
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+
+import java.time.LocalDateTime;
+@Getter
+public class CustomError extends RuntimeException{
+    private final LocalDateTime time;
+    private final HttpStatus status;
+
+    public CustomError(String message, HttpStatus status) {
+        super(message);
+        this.status = status;
+        time= LocalDateTime.now();
+    }
+}

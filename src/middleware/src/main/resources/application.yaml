@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: middleware
+
+springdoc:
+  api-docs:
+    path: /api/auth/v3/api-docs     # ← спецификация middleware (Auth)
+    enabled: true
+  swagger-ui:
+    path: /api/v1/index.html
+    urls:
+      - name: Auth Service
+        url: /api/auth/v3/api-docs          # ← локальная спецификация
+      - name: Backend Service
+        url: /api/backend/v3/api-docs       # ← из backend (прокси)
+    enabled: true
+
+server:
+  port: 8081
+
+grpc:
+  client:
+    auth-service:
+      address: static://service-auth:9090
+      negotiation-type: plaintext
+      enable-keep-alive: true
+
+midlleware: http://service-backend:8088

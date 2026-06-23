@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: V1__Create_table.sql
+      author: peanutsh
+      sqlFile:
+        path: db/changelog/changes/V1__Create_table.sql
+        relativeToChangesFile: true
+        splitStatements: true
+        endDelimiter: 1

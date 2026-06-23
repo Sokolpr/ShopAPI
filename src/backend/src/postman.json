@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "S21 API Collection",
+    "description": "Коллекция запросов на основе предоставленных контроллеров",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Адреса",
+      "item": [
+        {
+          "name": "Добавить адрес",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"Россия\",\n  \"city\": \"Москва\",\n  \"street\": \"Ленина\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/address/add" }
+          }
+        },
+        {
+          "name": "Получить адрес по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/address/:id",
+              "variable": [{ "key": "id", "value": "550e8400-e29b-41d4-a716-446655440000" }]
+            }
+          }
+        },
+        {
+          "name": "Обновить адрес",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"Россия\",\n  \"city\": \"Санкт-Петербург\",\n  \"street\": \"Невский проспект\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/address/update?idAddress=550e8400-e29b-41d4-a716-446655440000",
+              "query": [{ "key": "idAddress", "value": "550e8400-e29b-41d4-a716-446655440000" }]
+            }
+          }
+        },
+        {
+          "name": "Удалить адрес",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/address/delete?id=550e8400-e29b-41d4-a716-446655440000",
+              "query": [{ "key": "id", "value": "550e8400-e29b-41d4-a716-446655440000" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Клиенты",
+      "item": [
+        {
+          "name": "Добавить клиента",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_name\": \"Иван\",\n  \"client_surname\": \"Иванов\",\n  \"birthday\": \"1995-10-25\",\n  \"gender\": \"M\",\n  \"registration_date\": \"2023-01-01\",\n  \"address\": {\n    \"country\": \"Россия\",\n    \"city\": \"Москва\",\n    \"street\": \"Ленина\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/client/add" }
+          }
+        },
+        {
+          "name": "Найти клиента по ФИО",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/client?name=Иван&surname=Петров",
+              "query": [
+                { "key": "name", "value": "Иван" },
+                { "key": "surname", "value": "Петров" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Получить всех клиентов",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/client/all?limit=10&offset=0",
+              "query": [
+                { "key": "limit", "value": "10" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Обновить адрес клиента",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"country\": \"Россия\",\n  \"city\": \"Казань\",\n  \"street\": \"Баумана\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/client/update_address?id=a1b2c3d4-e5f6-7890-1234-567890abcdef",
+              "query": [{ "key": "id", "value": "a1b2c3d4-e5f6-7890-1234-567890abcdef" }]
+            }
+          }
+        },
+        {
+          "name": "Удалить клиента (через Header)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "X-Client-Id", "value": "a1b2c3d4-e5f6-7890-1234-567890abcdef" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/client/delete" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Товары",
+      "item": [
+        {
+          "name": "Добавить товар",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ноутбук XYZ\",\n  \"category_id\": \"a1b2c3d4-e5f6-7890-1234-567890abcdef\",\n  \"price\": 1200.50,\n  \"available_stock\": 15,\n  \"supplier_id\": \"b2c3d4e5-f678-9012-3456-7890abcdef01\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/product" }
+          }
+        },
+        {
+          "name": "Уменьшить количество на складе",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "5",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product/:id/reduce_stock",
+              "variable": [{ "key": "id", "value": "f1e2d3c4-b5a6-7890-1234-567890abcdef" }]
+            }
+          }
+        },
+        {
+          "name": "Удалить товар",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product/:id",
+              "variable": [{ "key": "id", "value": "f1e2d3c4-b5a6-7890-1234-567890abcdef" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Изображения",
+      "item": [
+        {
+          "name": "Добавить изображение (Multipart)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "idProduct", "value": "a1b2c3d4-e5f6-7890-1234-567890abcdef", "type": "text" },
+                { "key": "file", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/image/add" }
+          }
+        },
+        {
+          "name": "Получить изображение по ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/image/:id",
+              "variable": [{ "key": "id", "value": "f1e2d3c4-b5a6-7890-1234-567890abcdef" }]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" }
+  ]
+}
