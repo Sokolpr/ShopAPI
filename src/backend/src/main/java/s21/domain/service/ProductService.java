@@ -17,4 +17,7 @@ public interface ProductService {
 
     List<Product> getAll();
 
+    Integer updatePrice(UUID id, Integer price);
+
+    Integer appendStock(UUID id, Integer count);
 }

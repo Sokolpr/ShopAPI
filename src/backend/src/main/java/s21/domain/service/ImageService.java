@@ -14,5 +14,5 @@ public interface ImageService {
 
     Image get(UUID id);
 
-
+    boolean exist(UUID id);
 }

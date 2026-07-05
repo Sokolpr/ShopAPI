@@ -2,8 +2,8 @@ package s21.exception.error;
 
 import org.springframework.http.HttpStatus;
 
-public class Unauthorized extends CustomError {
-    public Unauthorized(String message) {
+public class UnauthorizedException extends CustomException {
+    public UnauthorizedException(String message) {
         super(message, HttpStatus.UNAUTHORIZED);
     }
 }

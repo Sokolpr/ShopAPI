@@ -13,11 +13,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient;
 import s21.service.AuthFilter;
+import s21.service.RestClientService;
 
-import java.util.Enumeration;
 
 @Controller
 @RequiredArgsConstructor
@@ -26,9 +25,9 @@ public class ShopController {
 
     private final RestClient client;
     private final AuthFilter filter;
+    private final RestClientService restClientService;
 
-    @Value("${midlleware}")
-    private String backendUrl;
+
 
     @RequestMapping({"/api/v1/client/**",
             "/api/v1/address/**",
@@ -36,40 +35,17 @@ public class ShopController {
             "/api/v1/product/**",
             "/api/v1/image/**",
             "/api/v1/supplier/**"})
-      public ResponseEntity<?> proxy(HttpServletRequest request,
+    public ResponseEntity<?> proxy(HttpServletRequest request,
                                    @RequestBody(required = false) byte[] body) {
-        String path = request.getRequestURI();
 
         log.info("Попали в миддлеваре");
 
         filter.doFilter(request);
 
-        String query = request.getQueryString();
-        String url =  backendUrl + path + (query != null ? "?" + query : "");
+        ResponseEntity<String> response = restClientService.proxyRequest(request,body);
 
-
-
-        HttpMethod method = HttpMethod.valueOf(request.getMethod());
-
-
-        HttpHeaders headers = new HttpHeaders();
-        Enumeration<String> headerNames = request.getHeaderNames();
-        while (headerNames.hasMoreElements()) {
-            String headerName = headerNames.nextElement();
-            String headerValue = request.getHeader(headerName);
-            headers.add(headerName, headerValue);
-        }
-        var req = client.method(method)
-                .uri(url)
-                .headers(h -> h.addAll(headers));
-        if (body!= null){
-            req.body(body);
-        }
-        var res= req.retrieve()
-                .toEntity(String.class);
-
-        return ResponseEntity.status(HttpStatus.valueOf(res.getStatusCode().value()))
-                .body(res.getBody());
+        return ResponseEntity.status(HttpStatus.valueOf(response.getStatusCode().value()))
+                .body(response.getBody());
     }
 
     private boolean isSwaggerRequest(String path) {
@@ -81,13 +57,13 @@ public class ShopController {
     }
 
 
-        @GetMapping("/api/backend/v3/api-docs")
-        public ResponseEntity<String> getBackendApiDocs() {
-            return RestClient.create()
-                    .get()
-                    .uri("http://service-backend:8088/api/backend/v3/api-docs")
-                    .retrieve()
-                    .toEntity(String.class);
-        }
+    @GetMapping("/api/backend/v3/api-docs")
+    public ResponseEntity<String> getBackendApiDocs() {
+        return RestClient.create()
+                .get()
+                .uri("http://service-backend:8088/api/backend/v3/api-docs")
+                .retrieve()
+                .toEntity(String.class);
+    }
 
 }

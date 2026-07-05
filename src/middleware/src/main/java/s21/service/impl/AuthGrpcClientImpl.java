@@ -3,9 +3,10 @@ package s21.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
 import s21.controller.dto.*;
-import s21.exception.error.ResourceAlreadyExist;
-import s21.exception.error.ResourceNotFound;
-import s21.exception.error.Unauthorized;
+import s21.dto.*;
+import s21.exception.error.ResourceAlreadyExistException;
+import s21.exception.error.ResourceNotFoundException;
+import s21.exception.error.UnauthorizedException;
 import io.grpc.StatusRuntimeException;
 import lombok.RequiredArgsConstructor;
 import net.devh.boot.grpc.client.inject.GrpcClient;
@@ -32,7 +33,7 @@ public class AuthGrpcClientImpl implements AuthGrpcClient {
         try {
             authStub.register(mapperGrpc.mapSignupRequest(request));
         } catch (StatusRuntimeException e) {
-            throw new ResourceAlreadyExist(e.getMessage());
+            throw new ResourceAlreadyExistException(e.getMessage());
         }
     }
 
@@ -43,7 +44,7 @@ public class AuthGrpcClientImpl implements AuthGrpcClient {
             var res = authStub.auth(mapperGrpc.mapLoginRequest(request));
             return new JwtResponse(res.getAccessToken(), res.getRefreshToken(), res.getType());
         } catch (StatusRuntimeException e) {
-            throw new Unauthorized(e.getMessage());
+            throw new UnauthorizedException(e.getMessage());
         }
     }
 
@@ -53,7 +54,7 @@ public class AuthGrpcClientImpl implements AuthGrpcClient {
             var message = authStub.reset(mapperGrpc.mapResetRequest(request));
             return message.getMessage();
         } catch (StatusRuntimeException e) {
-            throw new ResourceNotFound(e.getMessage());
+            throw new ResourceNotFoundException(e.getMessage());
         }
     }
 
@@ -63,7 +64,7 @@ public class AuthGrpcClientImpl implements AuthGrpcClient {
             authStub.change(mapperGrpc.mapChangeRequest(request));
 
         } catch (StatusRuntimeException e) {
-            throw new Unauthorized(e.getMessage());
+            throw new UnauthorizedException(e.getMessage());
 
         }
     }
@@ -75,7 +76,7 @@ public class AuthGrpcClientImpl implements AuthGrpcClient {
             return authStub.validateToken(
                     AccessTokenGrpc.newBuilder().setAccessToken(token).build());
         } catch (StatusRuntimeException e) {
-            throw new Unauthorized(e.getMessage());
+            throw new UnauthorizedException(e.getMessage());
 
         }
     }
@@ -86,7 +87,7 @@ public class AuthGrpcClientImpl implements AuthGrpcClient {
             return authStub.updateAccessToken(mapperGrpc.mapRefreshToken(refreshToken));
 
         } catch (StatusRuntimeException e) {
-            throw new Unauthorized(e.getMessage());
+            throw new UnauthorizedException(e.getMessage());
 
         }
     }
@@ -96,7 +97,7 @@ public class AuthGrpcClientImpl implements AuthGrpcClient {
         try {
             return authStub.updateAccessToken(mapperGrpc.mapRefreshToken(refreshToken));
         } catch (StatusRuntimeException e) {
-            throw new Unauthorized(e.getMessage());
+            throw new UnauthorizedException(e.getMessage());
         }
     }
 }

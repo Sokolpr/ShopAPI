@@ -1,4 +1,4 @@
-package s21.worker.dto;
+package s21.dto;
 
 import java.util.UUID;
 

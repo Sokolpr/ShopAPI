@@ -42,4 +42,14 @@ public class ProductUseCaseImpl implements ProductUseCase {
     public List<ProductResponse> getAll() {
         return productService.getAll().stream().map(ProductDtoMapper::modelToDto).toList();
     }
+
+    @Override
+    public Integer updatePrice(UUID id, Integer price) {
+        return productService.updatePrice(id,price);
+    }
+
+    @Override
+    public Integer appendStock(UUID id, Integer count) {
+      return productService.appendStock(id,count);
+    }
 }

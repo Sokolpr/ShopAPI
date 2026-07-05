@@ -9,7 +9,7 @@ public record ResponseError(String status,
                             @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
                             LocalDateTime time) {
 
-    public ResponseError(CustomError error) {
+    public ResponseError(CustomException error) {
         this(
                 error.getStatus().toString(),
                 error.getMessage(),

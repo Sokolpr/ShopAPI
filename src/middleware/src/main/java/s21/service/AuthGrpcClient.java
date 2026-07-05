@@ -1,6 +1,6 @@
 package s21.service;
 
-import s21.controller.dto.*;
+import s21.dto.*;
 import s21.grpc.common.JwtAuthenticationGrpc;
 import s21.grpc.common.JwtResponseGrpc;
 

@@ -54,4 +54,18 @@ public class ProductServiceImpl implements ProductService {
     public List<Product> getAll() {
         return productRepository.getAll();
     }
+
+    @Override
+    public Integer updatePrice(UUID id, Integer price) {
+        var product = get(id);
+        if (price<0){
+            throw new DecreaseException("Цена не может быть меньше 0");
+        }
+        return productRepository.updatePrice(id,price);
+    }
+
+    @Override
+    public Integer appendStock(UUID id, Integer count) {
+        return productRepository.appendStock(id,count);
+    }
 }

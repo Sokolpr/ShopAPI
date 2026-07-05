@@ -1,4 +1,4 @@
-package s21.controller.dto;
+package s21.dto;
 
 import org.springframework.http.HttpStatus;
 

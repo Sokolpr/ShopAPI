@@ -1,5 +1,6 @@
 package s21.datasourse.repository;
 
+import s21.domain.model.Address;
 import s21.domain.model.Client;
 import s21.domain.model.Image;
 
@@ -14,4 +15,6 @@ public interface ImageRepository {
     Integer update(UUID id, byte[] image);
 
     void delete(UUID id);
+
+    Boolean exist(UUID id);
 }

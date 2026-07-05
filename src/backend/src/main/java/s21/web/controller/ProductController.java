@@ -58,6 +58,41 @@ public class ProductController {
         return ResponseEntity.ok("количество товара: " + productUseCase.decrease(id, count));
     }
 
+    @Operation(summary = "Увеличить количество товара на складе",
+            description = "Увеличивает текущее количество товара на складе.")
+    @ApiResponse(responseCode = "200", description = "Количество товара обновлено",
+            content = @Content(schema = @Schema(implementation = String.class))) // Возвращает строку с новым количеством
+    @ApiResponse(responseCode = "404", description = "Товар не найден")
+    @ApiResponse(responseCode = "400", description = "Некорректное значение количества (например, отрицательное или больше доступного)")
+    // PATCH /product/{id}/append_stock
+    @PatchMapping("/{id}/append_stock")
+    public ResponseEntity<String> appendProduct(
+            @Parameter(description = "ID товара", example = "f1e2d3c4-b5a6-7890-1234-567890abcdef")
+            @PathVariable UUID id,
+            @Parameter(description = "Количество для увеличения")
+            @Valid @RequestBody Integer count
+    ) {
+        return ResponseEntity.ok("количество товара: " + productUseCase.appendStock(id, count));
+    }
+
+    @Operation(summary = "Изменить цену товара на складе")
+    @ApiResponse(responseCode = "200", description = "Цена товара обновлена",
+            content = @Content(schema = @Schema(implementation = String.class))) // Возвращает строку с новым количеством
+    @ApiResponse(responseCode = "404", description = "Товар не найден")
+    @ApiResponse(responseCode = "400", description = "Некорректное значение количества (например, отрицательное или больше доступного)")
+    // PATCH /product/{id}/update_price
+    @PatchMapping("/{id}/update_price")
+    public ResponseEntity<String> updatePriceProduct(
+            @Parameter(description = "ID товара", example = "f1e2d3c4-b5a6-7890-1234-567890abcdef")
+            @PathVariable UUID id,
+            @Parameter(description = "Новая цена товара")
+            @Valid @RequestBody Integer price
+    ) {
+        return ResponseEntity.ok("количество товара: " + productUseCase.updatePrice(id, price));
+    }
+
+
+
     @Operation(summary = "Получить товар по ID",
             description = "Возвращает информацию о товаре по его уникальному идентификатору.")
     @ApiResponse(responseCode = "200", description = "Товар найден",
