@@ -2,12 +2,11 @@ package s21.usecase.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import s21.domain.model.Category;
-import s21.domain.service.CategoryService;
+import s21.service.shop.CategoryService;
 import s21.usecase.CategoryUseCase;
 import s21.usecase.mapper.CategoryDtoMapper;
-import s21.web.dto.request.CategoryCreateRequest;
-import s21.web.dto.response.CategoryResponse;
+import s21.dto.shop.request.CategoryCreateRequest;
+import s21.dto.shop.response.CategoryResponse;
 
 import java.util.UUID;
 

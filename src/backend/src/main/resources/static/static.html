@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Echo клиенты</title>
+</head>
+<body>
+<h1>📦 Обновления товаров</h1>
+<button onclick="connectWS()">🔌 WebSocket</button>
+<button onclick="connectSSE()">📡 SSE</button>
+<button onclick="disconnectAll()">⛔ Отключить всё</button>
+<div id="logs"></div>
+
+<script>
+    let ws = null;
+    let eventSource = null;
+
+    function log(msg) {
+        const el = document.getElementById('logs');
+        el.innerHTML += `<div>${msg}</div>`;
+        console.log(msg);
+    }
+
+        function connectWS() {
+        ws = new WebSocket('ws://localhost:8078/ws');
+        ws.onopen = () => log('✅ WebSocket подключен');
+        ws.onmessage = (event) => {
+        // ✅ Принимаем как текст (без JSON.parse)
+        const data = event.data;
+        log(`📦 WS: ${data}`);
+        console.log('[WS]', data);
+    };
+        ws.onclose = () => log('❌ WebSocket отключен');
+        ws.onerror = () => log('⚠️ WebSocket ошибка');
+    }
+
+
+function connectSSE() {
+eventSource = new EventSource('http://localhost:8078/sse/connect');
+eventSource.onopen = () => log('✅ SSE подключен');
+eventSource.onmessage = (event) => {
+const data = JSON.parse(event.data);
+log(`📦 SSE: ${JSON.stringify(data)}`);
+console.log('[SSE]', data);
+};
+eventSource.onerror = () => log('⚠️ SSE ошибка');
+}
+
+function disconnectAll() {
+if (ws) { ws.close(); ws = null; }
+        if (eventSource) { eventSource.close(); eventSource = null; }
+        log('⛔ Все соединения закрыты');
+    }
+</script>
+</body>
+</html>

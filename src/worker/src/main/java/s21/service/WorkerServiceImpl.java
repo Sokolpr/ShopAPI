@@ -4,8 +4,8 @@ package s21.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import s21.repository.ProductRepository;
-import s21.worker.dto.ChangeCountRequest;
-import s21.worker.dto.ChangePriceRequest;
+import s21.producer.dto.ChangeCountRequest;
+import s21.producer.dto.ChangePriceRequest;
 
 import java.util.Random;
 import java.util.UUID;
@@ -26,7 +26,7 @@ public class WorkerServiceImpl implements WorkerService {
         var changeCount = random.nextInt(21)-10;
 
         if(count-changeCount>=0){
-            return new ChangeCountRequest(id,changeCount);
+            return new ChangeCountRequest(id,count-changeCount);
         }
         throw new  RuntimeException ("Кол-во товара не может быть отрицательным");
 
@@ -36,12 +36,12 @@ public class WorkerServiceImpl implements WorkerService {
     public ChangePriceRequest generateChangePrice() {
         var id = getRandomId();
 
-        var count = repository.getPriceForProductById(id);
+        var price = repository.getPriceForProductById(id);
 
         var changePrice = random.nextInt(101)-50;
-
-        if(count-changePrice>=0){
-            return new ChangePriceRequest(id,changePrice);
+        int delta = price-changePrice;
+        if(price-changePrice>=0){
+            return new ChangePriceRequest(id,delta);
         }
         throw new  RuntimeException ("Цена товара не может быть отрицательным");
     }

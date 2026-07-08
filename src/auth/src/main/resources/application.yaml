@@ -1,26 +1,25 @@
 spring:
   application:
     name: gRPC-server
-
-  grpc:
-    server:
-      port: 9090 # gRPC порт для NEtty
-
   jpa:
     hibernate:
       ddl-auto: none
     show-sql: true
   datasource:
-    url: jdbc:postgresql://localhost:5444/auth_db
+    url: jdbc:postgresql://database-auth:5432/auth_db
     username: user
     password: user
     driver-class-name: org.postgresql.Driver
   liquibase:
-    enabled: false
+    enabled: true
     change-log: classpath:/db/changelog/changelog_master.yaml
     user: user
     password: user
 
+
+grpc:
+  server:
+    port: 9090 # gRPC порт для NEtty
 # JWT настройки (на уровне корня, не внутри spring)
 jwt:
   secret-access: "IkFuYWNvbmRhei1QYXV6ZXJuLXBpY25pYy1vc3QuMjAwOSI="

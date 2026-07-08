@@ -1,9 +1,8 @@
 package s21.usecase.mapper;
 
-import s21.domain.model.Address;
-import s21.domain.model.Client;
-import s21.web.dto.request.ClientCreateRequest;
-import s21.web.dto.response.ClientResponse;
+import s21.service.model.Client;
+import s21.dto.shop.request.ClientCreateRequest;
+import s21.dto.shop.response.ClientResponse;
 
 import java.util.UUID;
 

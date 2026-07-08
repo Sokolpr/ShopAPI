@@ -1,6 +1,5 @@
 package s21.datasourse.repository.impl;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -9,8 +8,7 @@ import org.springframework.stereotype.Repository;
 import s21.datasourse.mapper.CategoryMapper;
 import s21.datasourse.repository.CategoryRepository;
 import s21.datasourse.repository.rowmapper.CategoryRowMapper;
-import s21.domain.model.Category;
-import s21.web.dto.response.CategoryResponse;
+import s21.service.model.Category;
 
 import java.util.UUID;
 

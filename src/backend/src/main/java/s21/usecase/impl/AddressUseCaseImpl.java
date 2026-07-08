@@ -2,12 +2,12 @@ package s21.usecase.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import s21.domain.model.Address;
-import s21.domain.service.AddressService;
+import s21.service.shop.AddressService;
+import s21.service.model.Address;
 import s21.usecase.AddressUseCase;
 import s21.usecase.mapper.AddressDtoMapper;
-import s21.web.dto.request.AddressCreateRequest;
-import s21.web.dto.response.AddressResponse;
+import s21.dto.shop.request.AddressCreateRequest;
+import s21.dto.shop.response.AddressResponse;
 
 import java.util.UUID;
 

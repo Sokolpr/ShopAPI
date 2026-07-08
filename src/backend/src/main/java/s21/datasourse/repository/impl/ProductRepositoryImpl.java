@@ -8,8 +8,7 @@ import org.springframework.stereotype.Repository;
 import s21.datasourse.mapper.ProductMapper;
 import s21.datasourse.repository.ProductRepository;
 import s21.datasourse.repository.rowmapper.ProductRowMapper;
-import s21.datasourse.repository.rowmapper.SupplierRowMapper;
-import s21.domain.model.Product;
+import s21.service.model.Product;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -72,5 +71,23 @@ public class ProductRepositoryImpl implements ProductRepository {
         return list.stream()
                 .map(productMapper::entityToProduct)
                 .toList();
+    }
+
+    @Override
+    public Integer updatePrice(UUID id, Integer price) {
+        String sql = "update product set price = :count, last_update_date = :date where id=:id returning price;";
+        SqlParameterSource source = new MapSqlParameterSource("id",id)
+                .addValue("count", price)
+                .addValue("date", LocalDate.now());
+        return template.queryForObject(sql,source,Integer.class);
+    }
+
+    @Override
+    public Integer appendStock(UUID id, Integer count) {
+        String sql = "update product set available_stock= available_stock + :count, last_update_date = :date where id=:id returning available_stock;";
+        SqlParameterSource source = new MapSqlParameterSource("id",id)
+                .addValue("count", count)
+                .addValue("date", LocalDate.now());
+        return template.queryForObject(sql,source,Integer.class);
     }
 }

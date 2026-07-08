@@ -3,11 +3,11 @@ package s21.usecase.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import s21.domain.service.ProductService;
+import s21.service.shop.ProductService;
 import s21.usecase.ProductUseCase;
 import s21.usecase.mapper.ProductDtoMapper;
-import s21.web.dto.request.ProductCreateRequest;
-import s21.web.dto.response.ProductResponse;
+import s21.dto.shop.request.ProductCreateRequest;
+import s21.dto.shop.response.ProductResponse;
 
 import java.util.List;
 import java.util.UUID;
@@ -41,5 +41,15 @@ public class ProductUseCaseImpl implements ProductUseCase {
     @Override
     public List<ProductResponse> getAll() {
         return productService.getAll().stream().map(ProductDtoMapper::modelToDto).toList();
+    }
+
+    @Override
+    public Integer updatePrice(UUID id, Integer price) {
+        return productService.updatePrice(id,price);
+    }
+
+    @Override
+    public Integer appendStock(UUID id, Integer count) {
+      return productService.appendStock(id,count);
     }
 }

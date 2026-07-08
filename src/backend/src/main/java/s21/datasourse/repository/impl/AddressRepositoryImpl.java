@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import s21.datasourse.mapper.AddressMapper;
 import s21.datasourse.repository.AddressRepository;
 import s21.datasourse.repository.rowmapper.AddressRowMapper;
-import s21.domain.model.Address;
+import s21.service.model.Address;
 
 import java.util.UUID;
 
