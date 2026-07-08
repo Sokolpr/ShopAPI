@@ -8,10 +8,8 @@ import org.springframework.stereotype.Repository;
 import s21.datasourse.mapper.ImageMapper;
 import s21.datasourse.repository.ImageRepository;
 import s21.datasourse.repository.rowmapper.ImageRowMapper;
-import s21.domain.model.Address;
-import s21.domain.model.Image;
+import s21.service.model.Image;
 
-import java.awt.*;
 import java.util.UUID;
 
 

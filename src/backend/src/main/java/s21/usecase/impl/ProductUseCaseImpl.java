@@ -3,11 +3,11 @@ package s21.usecase.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import s21.domain.service.ProductService;
+import s21.service.shop.ProductService;
 import s21.usecase.ProductUseCase;
 import s21.usecase.mapper.ProductDtoMapper;
-import s21.web.dto.request.ProductCreateRequest;
-import s21.web.dto.response.ProductResponse;
+import s21.dto.shop.request.ProductCreateRequest;
+import s21.dto.shop.response.ProductResponse;
 
 import java.util.List;
 import java.util.UUID;

@@ -4,9 +4,9 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import s21.domain.model.Image;
-import s21.domain.service.ImageService;
-import s21.domain.service.ProductService;
+import s21.service.shop.ImageService;
+import s21.service.shop.ProductService;
+import s21.service.model.Image;
 import s21.usecase.ImageUseCase;
 
 import java.io.IOException;

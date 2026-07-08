@@ -1,8 +1,7 @@
 package s21.datasourse.repository;
 
-import s21.domain.model.Address;
-import s21.domain.model.Client;
-import s21.domain.model.Image;
+
+import s21.service.model.Image;
 
 import java.util.UUID;
 

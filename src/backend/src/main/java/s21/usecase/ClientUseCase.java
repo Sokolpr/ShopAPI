@@ -1,8 +1,8 @@
 package s21.usecase;
 
-import s21.web.dto.request.AddressCreateRequest;
-import s21.web.dto.request.ClientCreateRequest;
-import s21.web.dto.response.ClientResponse;
+import s21.dto.shop.request.AddressCreateRequest;
+import s21.dto.shop.request.ClientCreateRequest;
+import s21.dto.shop.response.ClientResponse;
 
 import java.util.List;
 import java.util.UUID;

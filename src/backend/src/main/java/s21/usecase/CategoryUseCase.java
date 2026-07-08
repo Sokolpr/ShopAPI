@@ -1,8 +1,8 @@
 package s21.usecase;
 
 
-import s21.web.dto.request.CategoryCreateRequest;
-import s21.web.dto.response.CategoryResponse;
+import s21.dto.shop.request.CategoryCreateRequest;
+import s21.dto.shop.response.CategoryResponse;
 
 import java.util.UUID;
 

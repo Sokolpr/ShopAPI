@@ -2,14 +2,14 @@ package s21.usecase.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import s21.domain.model.Supplier;
-import s21.domain.service.AddressService;
-import s21.domain.service.SupplierService;
+import s21.service.shop.AddressService;
+import s21.service.shop.SupplierService;
+import s21.service.model.Supplier;
 import s21.usecase.SupplierUseCase;
 import s21.usecase.mapper.SupplierDtoMapper;
-import s21.web.dto.request.AddressCreateRequest;
-import s21.web.dto.request.SupplierCreateRequest;
-import s21.web.dto.response.SupplierResponse;
+import s21.dto.shop.request.AddressCreateRequest;
+import s21.dto.shop.request.SupplierCreateRequest;
+import s21.dto.shop.response.SupplierResponse;
 
 import java.util.List;
 import java.util.UUID;

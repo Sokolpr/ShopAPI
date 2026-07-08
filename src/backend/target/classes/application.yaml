@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: ShopAPI
+
+  profiles:
+    active: local
+
+  datasource:
+    url: jdbc:postgresql://{POSTGRES_HOST:-localhost}:{POSTGRES_PORT:-5432}/${POSTGRES_DB:-shopapi_db}
+    username: ${POSTGRES_USER:-postgres}
+    password: ${POSTGRES_PASSWORD:-postgres}
+    driver-class-name: org.postgresql.Driver
+
+
+  jpa:
+    hibernate:
+        ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    user: ${POSTGRES_USER:-postgres}
+    password: ${POSTGRES_PASSWORD:-postgres}
+    enabled: true
+  data:
+    redis:
+      host: "redis"
+      port: 6379
+      password: "123"
+      ttl-minutes: 10
+
+
+server:
+  port: 8088
+
+grpc:
+  client:
+    auth-service:
+      address: static://service-auth:9090
+      negotiation-type: plaintext
+      enable-keep-alive: true
+
+
+springdoc:
+  api-docs:
+    path: /api/backend/v3/api-docs     # явно задаём путь
+    enabled: true
+#  swagger-ui:
+#    path: /api/v1/swagger-ui.html  # путь к UI
+#    config-url: /api/v3/api-docs/swagger-config
+#    url: /api/v3/api-docs        # откуда брать спецификацию
+#    enabled: true

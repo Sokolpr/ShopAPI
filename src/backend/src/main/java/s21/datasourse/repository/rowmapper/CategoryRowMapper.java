@@ -2,9 +2,7 @@ package s21.datasourse.repository.rowmapper;
 
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
-import s21.datasourse.entity.AddressEntity;
 import s21.datasourse.entity.CategoryEntity;
-import s21.domain.model.Category;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

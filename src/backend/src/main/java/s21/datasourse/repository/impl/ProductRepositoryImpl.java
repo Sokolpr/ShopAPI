@@ -8,8 +8,7 @@ import org.springframework.stereotype.Repository;
 import s21.datasourse.mapper.ProductMapper;
 import s21.datasourse.repository.ProductRepository;
 import s21.datasourse.repository.rowmapper.ProductRowMapper;
-import s21.datasourse.repository.rowmapper.SupplierRowMapper;
-import s21.domain.model.Product;
+import s21.service.model.Product;
 
 import java.time.LocalDate;
 import java.util.List;

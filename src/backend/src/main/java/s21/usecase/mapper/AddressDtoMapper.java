@@ -1,8 +1,8 @@
 package s21.usecase.mapper;
 
-import s21.domain.model.Address;
-import s21.web.dto.request.AddressCreateRequest;
-import s21.web.dto.response.AddressResponse;
+import s21.service.model.Address;
+import s21.dto.shop.request.AddressCreateRequest;
+import s21.dto.shop.response.AddressResponse;
 
 public class AddressDtoMapper {
     public static Address dtoToModel(AddressCreateRequest dto){

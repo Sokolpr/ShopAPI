@@ -1,8 +1,8 @@
 package s21.usecase.mapper;
 
-import s21.domain.model.Category;
-import s21.web.dto.request.CategoryCreateRequest;
-import s21.web.dto.response.CategoryResponse;
+import s21.service.model.Category;
+import s21.dto.shop.request.CategoryCreateRequest;
+import s21.dto.shop.response.CategoryResponse;
 
 public class CategoryDtoMapper {
     public static Category dtoToModel(CategoryCreateRequest request){

@@ -238,11 +238,9 @@ public class ServiceAuth extends AuthServiceGrpc.AuthServiceImplBase {
             log.info("изменение пароля: логин существует");
             if (passwordProvider.checkPassword(request.getOldPassword(), user.get().getPassword())) {
                 log.info("изменение пароля: пароли совпадают");
-
-                userRepository.updatePassword(
-                        passwordProvider.hashPassword(request.getNewPassword()),
-                        request.getLogin()
-
+                log.info(request.getNewPassword());
+                userRepository.updatePassword(request.getLogin(),
+                        passwordProvider.hashPassword(request.getNewPassword())
                 );
                 log.info("изменение пароля: пароль изменен");
                 return;

@@ -38,10 +38,6 @@ public class ShopController {
     public ResponseEntity<?> proxy(HttpServletRequest request,
                                    @RequestBody(required = false) byte[] body) {
 
-        log.info("Попали в миддлеваре");
-
-        filter.doFilter(request);
-
         ResponseEntity<String> response = restClientService.proxyRequest(request,body);
 
         return ResponseEntity.status(HttpStatus.valueOf(response.getStatusCode().value()))

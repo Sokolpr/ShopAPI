@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "s21.grpc.common";
+
+option java_outer_classname = "AuthProtoService";
+
+
+
+service AuthService {
+
+  rpc Register (SignUpRequestGrpc) returns (Message);
+  rpc Auth (LoginRequestGrpc) returns (JwtResponseGrpc);
+
+  rpc Reset(ResetPasswordRequestGrpc) returns (Message);
+  rpc Change(ChangePasswordRequestGrpc) returns(Message);
+
+  rpc ValidateToken (AccessTokenGrpc) returns (JwtAuthenticationGrpc);
+
+  rpc UpdateAccessToken (RefreshTokenGrpc) returns (JwtResponseGrpc);
+  rpc UpdateRefreshToken (RefreshTokenGrpc) returns (JwtResponseGrpc);
+
+}
+
+message ResetPasswordRequestGrpc{
+  string login = 1;
+}
+
+message ResetPasswordResponseGrpc{
+  string email = 1;
+  string password  =2;
+}
+
+message ChangePasswordRequestGrpc{
+  string login = 1;
+  string old_password  =2;
+  string new_password = 3;
+}
+
+message Message{
+  string message = 1;
+}
+
+
+message SignUpRequestGrpc{
+  string login = 1;
+  string name = 2;
+  string surname = 3;
+  string phone_number = 4;
+  string email = 5;
+  string password = 6;
+}
+
+message LoginRequestGrpc{
+  string login = 1;
+  string password = 2 ;
+}
+
+message AccessTokenGrpc{
+  string access_token = 1;
+}
+
+message RefreshTokenGrpc{
+  string refresh_token = 1;
+}
+
+message JwtAuthenticationGrpc{
+  string id = 1;
+  bool is_authenticated = 2;
+  string roles = 3;
+}
+
+message JwtResponseGrpc {
+  string access_token = 1;
+  string refresh_token = 2;
+  string type = 3;
+}

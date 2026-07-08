@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import s21.datasourse.mapper.SupplierMapper;
 import s21.datasourse.repository.SupplierRepository;
 import s21.datasourse.repository.rowmapper.SupplierRowMapper;
-import s21.domain.model.Supplier;
+import s21.service.model.Supplier;
 
 import java.util.List;
 import java.util.UUID;
