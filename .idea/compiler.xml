@@ -8,7 +8,6 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="worker" />
-        <module name="middleware" />
       </profile>
       <profile name="Annotation profile for auth-gRPC-server" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -33,6 +32,9 @@
         <module name="demo" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="middleware" target="21" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">

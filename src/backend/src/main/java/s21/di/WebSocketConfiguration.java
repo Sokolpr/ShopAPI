@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
 import org.springframework.web.socket.config.annotation.WebSocketConfigurer;
 import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry;
-import s21.service.websocket.ChantHandlerService;
+import s21.service.websocket.ChatHandlerService;
 
 @Configuration
 @EnableWebSocket
@@ -16,7 +16,7 @@ import s21.service.websocket.ChantHandlerService;
 @Slf4j
 public class WebSocketConfiguration implements WebSocketConfigurer {
 
-    private final ChantHandlerService chantHandlerService;
+    private final ChatHandlerService chantHandlerService;
 
     @Value("${spring.domen}")
     private String domen;

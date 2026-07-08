@@ -11,53 +11,42 @@ import java.util.concurrent.ConcurrentHashMap;
 @Service
 @Slf4j
 public class SseEmitterService {
-
     private final Set<SseEmitter> emitters = ConcurrentHashMap.newKeySet();
 
-    //Создание sse подключения
     public SseEmitter createEmitter() {
-        SseEmitter sseEmitter = new SseEmitter(300_000L);
-
-        //Настройки подключения
-        sseEmitter.onCompletion(() -> {
+        SseEmitter emitter = new SseEmitter(60_000L);
+        emitter.onCompletion(() -> {
+            emitters.remove(emitter);
             log.info("SSE завершен");
-            emitters.remove(sseEmitter);
         });
-        sseEmitter.onTimeout(() -> {
-            emitters.remove(sseEmitter);
+        emitter.onTimeout(() -> {
+            emitters.remove(emitter);
             log.warn("SSE таймаут");
         });
-        sseEmitter.onError(e -> {
-            emitters.remove(sseEmitter);
+        emitter.onError(e -> {
+            emitters.remove(emitter);
             log.error(" SSE ошибка", e);
         });
-        emitters.add(sseEmitter);
+        emitters.add(emitter);
+        log.info("✅ SSE подключен (всего: {})", emitters.size());
 
-        log.info("Добавлено новое sse соединение");
-
-        return sseEmitter;
+        return emitter;
     }
-
     public void broadcast(Object o) {
-        log.info("Запрос на отправку всем Sse");
+        log.info("📤 SSE broadcast: emitters.size() = {}", emitters.size());  // ← добавить
 
         if (emitters.isEmpty()) {
-            log.info("Нет активных Sse сессий");
+            log.warn("⚠️ Нет активных SSE сессий!");
             return;
         }
 
         for (SseEmitter emitter : emitters) {
             try {
                 emitter.send(SseEmitter.event()
-                        .name("product change")
-                        .data(o.toString()));
-
+                        .name("product-update")
+                        .data(o));
             } catch (Exception e) {
                 emitters.remove(emitter);
             }
         }
-
-
-    }
-
-}
+    }}
