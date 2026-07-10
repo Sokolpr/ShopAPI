@@ -1,4 +1,5 @@
 package s21.di;
+package s21.di;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
@@ -36,7 +37,7 @@ public class SwaggerConfiguration {
                         .description("API для управления магазином")
                 )
                 .servers(List.of(
-                        new Server().url("http://localhost:8088").description("Backend API")
+                        new Server().url("https://localhost").description("Backend API")
                 ))
                 // 3. Регистрируем схему в компонентах
                 .components(new Components()
