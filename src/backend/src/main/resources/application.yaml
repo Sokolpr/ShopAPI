@@ -32,7 +32,7 @@ spring:
 
 server:
   port: 8088
-  address: 0.0.0.0  # ← СЛУШАТЬ ВСЕ ИНТЕРФЕЙСЫ
+  address: 0.0.0.0
 
 grpc:
   client:
@@ -40,18 +40,17 @@ grpc:
       address: static://service-auth:9090
       negotiation-type: plaintext
       enable-keep-alive: true
-
 springdoc:
   api-docs:
     path: /api/backend/v3/api-docs
     enabled: true
   swagger-ui:
     path: /api/v1/swagger/index.html
-    config-url: /api/backend/v3/api-docs/swagger-config
-    url: /api/backend/v3/api-docs
+    config-url: /api/v3/api-docs/swagger-config
+    url: /api/v3/api-docs
     filter: true
     persist-authorization: true
-    disable-swagger-default-url: true  # ← ДОБАВИТЬ ЭТУ СТРОКУ!
+    disable-swagger-default-url: true
     try-it-out-enabled: true
     operations-sorter: method
     tags-sorter: alpha

@@ -1,11 +1,9 @@
 #Сборка всего проекта
 
-be4: rebuild
-	docker-compose build
-	docker-compose -p be4 up
-
 all: rebuild
-	docker-compose -p shop_api up
+	docker-compose build
+	docker-compose up
+
 
 #Запуск БД
 rebuild_bd: rebuild
@@ -13,7 +11,7 @@ rebuild_bd: rebuild
 
 
 rebuild:
-	docker-compose -p be4 down -v
+	docker-compose  down -v
 
 #Очистка проекта
 clean:
